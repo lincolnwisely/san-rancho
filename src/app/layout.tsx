@@ -62,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
         <CartProvider>
-          <Banner><p>Free Shipping on all US Orders</p></Banner>
+          <Banner><p>Free Shipping on all US Orders.</p></Banner>
 
           <Header />
           {children}

@@ -14,7 +14,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Render at request time so the build never depends on the Printify API.
   await connection();
   const products = await getProducts();
-  console.log(Object.keys(products[0]), products[0].updated_at);
   const productEntries = products.map((product) => ({
     url: `${SITE_URL}/product/${getProductSlug(product)}`,
     lastModified: toDate(product.updated_at),
