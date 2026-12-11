@@ -41,7 +41,7 @@ export default async function CollectionPage({
       <h1 className="mt-8 mb-4 text-sm font-bold tracking-wide uppercase">
         {collection.heading}
       </h1>
-      <p className="mb-12 max-w-2xl text-sm leading-relaxed text-foreground/70">
+      <p className="mb-12 text-sm leading-relaxed text-foreground/70">
         {collection.description}
       </p>
       {products.length === 0 ? (

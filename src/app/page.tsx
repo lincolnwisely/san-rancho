@@ -59,7 +59,8 @@ export default async function Home() {
                 <section key={collection.slug}>
                   <div className="mb-6 flex items-baseline justify-between">
                     <h2 className="text-sm tracking-wide uppercase">
-                      {collection.title}
+                      <Link
+                        href={`/collections/${collection.slug}`}>{collection.title}</Link>
                     </h2>
                     <Link
                       href={`/collections/${collection.slug}`}
