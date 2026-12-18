@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useCart } from "@/lib/cart-context";
 import { formatPrice } from "@/lib/format";
 import { trackEcommerce } from "@/lib/analytics";
+import { getAttribution } from "@/lib/attribution";
 
 export default function CartPage() {
   const { items, updateQuantity, removeItem, subtotal } = useCart();
@@ -19,7 +20,7 @@ export default function CartPage() {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items }),
+        body: JSON.stringify({ items, attribution: getAttribution() }),
       });
       if (!res.ok) throw new Error("Checkout failed. Please try again.");
       const { url } = await res.json();

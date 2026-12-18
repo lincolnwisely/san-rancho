@@ -8,6 +8,7 @@ import { CartProvider } from "@/lib/cart-context";
 import { Banner } from "@/components/Banner"
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { AttributionCapture } from "@/components/AttributionCapture";
 import { SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <Footer />
         </CartProvider>
+        <AttributionCapture />
         <Analytics />
         <SpeedInsights />
         <Script

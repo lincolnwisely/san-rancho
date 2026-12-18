@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getStripe } from "@/lib/stripe";
 import { getProduct, getEnabledVariants } from "@/lib/printify";
+import { cleanAttribution } from "@/lib/attribution";
 
 interface CheckoutItem {
   productId: string;
@@ -9,7 +10,10 @@ interface CheckoutItem {
 }
 
 export async function POST(request: Request) {
-  const { items } = (await request.json()) as { items: CheckoutItem[] };
+  const { items, attribution } = (await request.json()) as {
+    items: CheckoutItem[];
+    attribution?: unknown;
+  };
 
   if (!Array.isArray(items) || items.length === 0) {
     return NextResponse.json({ error: "Cart is empty" }, { status: 400 });
@@ -67,6 +71,7 @@ export async function POST(request: Request) {
     cancel_url: `${origin}/cart`,
     metadata: {
       line_items: JSON.stringify(orderLineItems),
+      ...cleanAttribution(attribution),
     },
   });
 

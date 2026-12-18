@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import type Stripe from "stripe";
+import { saveOrder, setPrintifyOrderId } from "@/lib/orders";
 import { UNITS_SOLD_CACHE_TAG } from "@/lib/sales";
 import { getStripe } from "@/lib/stripe";
 import {
@@ -38,9 +39,17 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
   }
 
-  if (event.type === "checkout.session.completed" && event.livemode) {
-    revalidateTag(UNITS_SOLD_CACHE_TAG, "max");
+  if (event.type === "checkout.session.completed") {
     const session = event.data.object as Stripe.Checkout.Session;
+    // Saved first, so a retried event (Stripe resends on errors and timeouts)
+    // finds the order and doesn't send a second one to Printify. Test-mode
+    // orders are saved too (livemode = false) but never sent to Printify.
+    const saved = await saveOrder(session);
+    if (!event.livemode || saved.printify_order_id) {
+      return NextResponse.json({ received: true });
+    }
+
+    revalidateTag(UNITS_SOLD_CACHE_TAG, "max");
     const lineItems: PrintifyOrderLineItem[] = JSON.parse(
       session.metadata?.line_items ?? "[]"
     );
@@ -66,6 +75,7 @@ export async function POST(request: Request) {
           zip: address.postal_code ?? "",
         },
       });
+      await setPrintifyOrderId(saved.id, order.id);
       await sendOrderToProduction(order.id);
     }
   }
