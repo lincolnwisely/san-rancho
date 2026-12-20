@@ -4,7 +4,6 @@ import {
   getProductSlug,
   getVariantImages,
 } from "@/lib/printify";
-import { SAMPLE_PHOTOS } from "@/lib/sample-photos";
 import { toPlainText } from "@/lib/format";
 import { SITE_URL } from "@/lib/site";
 import { getProductType, type ProductType } from "@/lib/product-types";
@@ -59,7 +58,6 @@ export async function GET() {
     const slug = getProductSlug(product);
     const description = toPlainText(product.description, 5000) || product.title;
     const isApparel = product.tags.some((t) => APPAREL_TAGS.includes(t));
-    const samples = (SAMPLE_PHOTOS[product.id] ?? []).map((src) => SITE_URL + src);
     const type = getProductType(product);
     const title = feedTitle(product.title, type);
 
@@ -72,12 +70,9 @@ export async function GET() {
     };
 
     for (const variant of product.variants) {
-      const images = [
-        ...getVariantImages(product, variant.id).map((img) =>
-          crawlableImageUrl(img.src)
-        ),
-        ...samples,
-      ];
+      const images = getVariantImages(product, variant.id).map((img) =>
+        crawlableImageUrl(img.src)
+      );
       const color = valueTitle(variant.options, "color");
       const size = valueTitle(variant.options, "size");
       // "Black - L" for apparel; other products (stickers vary by shape and
