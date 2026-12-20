@@ -13,14 +13,10 @@ export default function PrivacyPage() {
       <div className="flex flex-col gap-8 text-sm leading-relaxed text-foreground/70">
         <section className="flex flex-col gap-2">
           <h2 className="text-xs tracking-wide text-foreground uppercase">
-            What we collect
+            Your order
           </h2>
           <p>
-            When you place an order we collect your name, email address,
-            shipping address, phone number and payment details. We don&apos;t
-            have accounts, and we never see or store your full card number.
-            Payment is handled by Stripe.
-          </p>
+            To get your order to you, we need your name, email, shipping address and phone number. Payment is handled securely by our payment processor; we never see your full card number. We also note how you found us, like the link that brought you here. There are no accounts to create.</p>
         </section>
 
         <section className="flex flex-col gap-2">
@@ -28,8 +24,10 @@ export default function PrivacyPage() {
             How we use it
           </h2>
           <p>
-            Only to take payment, print and ship your order, and email you about
-            it. We don&apos;t sell your information or use it for marketing.
+            To take payment, make and ship your order, email you about it, and
+            keep a record of it. Knowing how people find us helps us decide
+            where to show up. We don&apos;t sell your information or use it for
+            marketing.
           </p>
         </section>
 
@@ -37,45 +35,24 @@ export default function PrivacyPage() {
           <h2 className="text-xs tracking-wide text-foreground uppercase">
             Who we share it with
           </h2>
-          <ul className="flex list-disc flex-col gap-1 pl-5">
-            <li>
-              <strong className="font-medium text-foreground">Stripe</strong>{" "}
-              processes payments.
-            </li>
-            <li>
-              <strong className="font-medium text-foreground">Printify</strong>{" "}
-              and its print providers receive your name, shipping address, email
-              and phone number to produce and ship your order.
-            </li>
-            <li>
-              <strong className="font-medium text-foreground">Vercel</strong>{" "}
-              hosts this site and provides anonymous, cookie-free analytics on
-              page visits.
-            </li>
-            <li>
-              <strong className="font-medium text-foreground">Google Analytics</strong>{" "}
-              uses cookies to collect information about how visitors use this site, such
-              as pages viewed, device and approximate location. You can opt out with
-              Google&apos;s{" "}
-              <a
-                href="https://tools.google.com/dlpage/gaoptout"
-                className="text-foreground underline"
-              >
-                opt-out browser add-on
-              </a>
-              .
-            </li>
-          </ul>
-        </section>
-
-        <section className="flex flex-col gap-2">
-          <h2 className="text-xs tracking-wide text-foreground uppercase">
-            Your cart
-          </h2>
           <p>
-            Your cart is saved in your browser&apos;s local storage so it
-            survives a page reload. It never leaves your device until you check
-            out, and you can clear it at any time from your browser settings.
+            Only the service providers that run this shop, and only what each
+            one needs: our payment processor, the partners who print and ship
+            your order, and the services that host this site and store our
+            order records.
+          </p>
+          <p>
+            We also use Google Analytics, which uses cookies to collect
+            information about how visitors use this site, such as pages viewed,
+            device and approximate location. You can opt out with
+            Google&apos;s{" "}
+            <a
+              href="https://tools.google.com/dlpage/gaoptout"
+              className="text-foreground underline"
+            >
+              opt-out browser add-on
+            </a>
+            .
           </p>
         </section>
 
