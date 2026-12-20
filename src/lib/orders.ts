@@ -82,6 +82,16 @@ export async function saveOrder(
   return order;
 }
 
+// Marks the order paid by this payment as refunded. Partial refunds are left
+// alone (no order has had one yet); check Stripe for those.
+export async function markRefunded(paymentIntentId: string, refundedAt: Date) {
+  const { error } = await getSupabase()
+    .from("orders")
+    .update({ refunded_at: refundedAt.toISOString() })
+    .eq("stripe_payment_intent_id", paymentIntentId);
+  if (error) throw error;
+}
+
 export async function setPrintifyOrderId(orderId: string, printifyOrderId: string) {
   const { error } = await getSupabase()
     .from("orders")

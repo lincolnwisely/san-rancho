@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import type Stripe from "stripe";
-import { saveOrder, setPrintifyOrderId } from "@/lib/orders";
+import { markRefunded, saveOrder, setPrintifyOrderId } from "@/lib/orders";
 import { UNITS_SOLD_CACHE_TAG } from "@/lib/sales";
 import { getStripe } from "@/lib/stripe";
 import {
@@ -37,6 +37,13 @@ export async function POST(request: Request) {
     event = stripe.webhooks.constructEvent(body, signature, webhookSecret);
   } catch {
     return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
+  }
+
+  if (event.type === "charge.refunded") {
+    const charge = event.data.object as Stripe.Charge;
+    if (charge.refunded && typeof charge.payment_intent === "string") {
+      await markRefunded(charge.payment_intent, new Date(event.created * 1000));
+    }
   }
 
   if (event.type === "checkout.session.completed") {
